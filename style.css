@@ -159,3 +159,53 @@ body[data-page]:not([data-page="home"]) .welcome-row{padding-top:28px}
 .tool-link small{margin-left:auto;color:var(--muted);font-size:11px;text-align:right}
 .tool-link i{display:none!important}
 @media(max-width:620px){.home-tools{display:flex;flex-direction:column;gap:9px;padding:18px 0}.tool-link{display:flex;min-height:68px;padding:12px 14px;gap:12px}.tool-link>span{flex-basis:38px;width:38px;height:38px;font-size:19px}.tool-link b{font-size:12px;white-space:normal}.tool-link small{font-size:10px;max-width:42%;line-height:1.35}.tool-link:hover{transform:none}}
+
+
+/* Unified control polish */
+:root{--control-shadow:0 5px 14px rgba(20,37,59,.08)}
+button,a{-webkit-tap-highlight-color:transparent}
+button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:active,.tool-link:active,.nav-button:active{transform:scale(.985)}
+.search-form{border-radius:17px;transition:border-color .2s,box-shadow .2s}
+.search-form:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 13%,transparent),var(--shadow)}
+.search-form button{min-height:44px;padding:0 19px;border:1px solid transparent;border-radius:12px;background:var(--accent);color:#fff;font-weight:700;box-shadow:0 5px 12px color-mix(in srgb,var(--accent) 22%,transparent)}
+.search-form button:hover{background:color-mix(in srgb,var(--accent) 86%,#000);box-shadow:0 7px 17px color-mix(in srgb,var(--accent) 28%,transparent)}
+.search-form button:active{transform:scale(.97)}
+.icon-button{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:14px;background:var(--surface);box-shadow:var(--control-shadow);font-size:18px}
+.icon-button:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);transform:translateY(-2px)}
+.unit-toggle{min-height:30px;padding:6px 11px;border-color:#ffffff55;border-radius:9px;background:#ffffff18;font-weight:700}
+.unit-toggle:hover,.save-button:hover{background:#ffffff2b;border-color:#ffffffa0}
+.save-button{min-height:38px;padding:9px 15px;border-radius:11px;font-weight:700}
+.theme-side{min-height:42px;border-radius:11px;cursor:pointer}
+.theme-side:hover{background:var(--accent-soft);color:var(--accent)}
+.nav-button{min-height:48px;border:1px solid transparent}
+.nav-button:hover{transform:translateX(2px)}
+.nav-button.is-active{border-color:color-mix(in srgb,var(--accent) 18%,transparent);background:var(--accent-soft);color:var(--accent)}
+.mobile-page-nav a{min-height:44px;align-content:center;border-radius:11px;transition:background .18s,color .18s}
+.mobile-page-nav a:hover,.mobile-page-nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.tool-link{min-height:78px;border-radius:16px;box-shadow:0 2px 8px rgba(20,37,59,.025)}
+.tool-link b{color:var(--ink);font-size:14px}
+.tool-link small{color:var(--muted);line-height:1.45}
+.tool-link:hover{transform:translateY(-2px);box-shadow:var(--control-shadow)}
+.tool-link:focus-visible,.mobile-page-nav a:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:3px}
+.saved-chip,.city-chip,.recent-chip{transition:background .18s,border-color .18s,color .18s,transform .18s}
+.city-chip:hover{background:var(--accent-soft);color:var(--accent)}
+.recent-chip:hover{filter:brightness(.97);transform:translateY(-1px)}
+.remove-city:hover{background:var(--accent-soft);color:var(--accent)}
+.suggestion-option:hover{background:var(--accent-soft)}
+.setting-unit{min-height:42px;padding:10px 16px;font-weight:700;cursor:pointer;transition:transform .18s,background .18s}
+.setting-unit:hover{background:var(--accent);color:#fff;transform:translateY(-1px)}
+button:disabled{cursor:not-allowed;opacity:.55;transform:none!important;box-shadow:none!important}
+@media(max-width:620px){
+ .search-form{gap:7px;padding-left:12px}
+ .search-form button{padding:0 13px;min-width:0}
+ .icon-button{width:40px;height:40px;flex-basis:40px}
+ .tool-link{min-height:72px;padding:13px 15px}
+ .tool-link b{font-size:13px}
+ .tool-link small{max-width:45%;font-size:10px}
+ .mobile-page-nav{padding:8px 5px}
+ .mobile-page-nav a{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+ button,a,.tool-link,.nav-button{transition:none!important}
+}
