@@ -130,7 +130,7 @@ async function loadPlace(place, message = "") {
     el.button.innerHTML = 'Search <span aria-hidden="true">→</span>';
   }
 }
-function renderCurrent(data, hourly) {
+function renderCurrent(data, hourly = weatherData?.data?.hourly) {
   const c = data.current;
   const info = weatherInfo(c.weather_code, c.is_day === 1);
   el.title.textContent = cityLabel(currentPlace);
