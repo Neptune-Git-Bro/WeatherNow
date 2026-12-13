@@ -39,27 +39,27 @@
         <div>
           <p class="eyebrow light-eyebrow">CURRENT WEATHER</p>
           <h2 id="current-title">Lagos, Nigeria</h2>
-          <p class="date-line">Friday, December 11</p>
-          <p class="condition">Mostly sunny</p>
+          <p class="date-line" id="current-date">Today</p>
+          <p class="condition" id="current-condition">Mostly sunny</p>
         </div>
-        <div class="weather-art" aria-hidden="true">🌤️</div>
+        <div class="weather-art" id="current-icon" aria-hidden="true">🌤️</div>
       </div>
       <div class="temperature-block">
-        <p class="temperature">29<span>°C</span></p>
-        <p class="feels-like">Feels like 32°C</p>
+        <p class="temperature" id="current-temperature">29<span>°C</span></p>
+        <p class="feels-like" id="feels-like">Feels like 32°C</p>
       </div>
       <div class="weather-details">
         <article class="detail">
           <span class="detail-icon" aria-hidden="true">💨</span>
-          <div><p class="detail-label">Wind speed</p><p class="detail-value">14 km/h</p></div>
+          <div><p class="detail-label">Wind speed</p><p class="detail-value" id="wind-speed">14 km/h</p></div>
         </article>
         <article class="detail">
           <span class="detail-icon" aria-hidden="true">💧</span>
-          <div><p class="detail-label">Humidity</p><p class="detail-value">72%</p></div>
+          <div><p class="detail-label">Humidity</p><p class="detail-value" id="humidity">72%</p></div>
         </article>
         <article class="detail">
           <span class="detail-icon" aria-hidden="true">☀️</span>
-          <div><p class="detail-label">UV index</p><p class="detail-value">Moderate</p></div>
+          <div><p class="detail-label">UV index</p><p class="detail-value" id="uv-index">Moderate</p></div>
         </article>
       </div>
     </section>
@@ -70,43 +70,15 @@
           <p class="eyebrow">PLAN AHEAD</p>
           <h2 id="forecast-title">7-day forecast</h2>
         </div>
-        <span class="forecast-note">The week at a glance</span>
+        <div class="forecast-actions"><span class="forecast-note">The week at a glance</span><button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit">Show °F</button></div>
       </div>
-      <div class="forecast-grid">
-        <article class="forecast-card today">
-          <p class="day">Today</p><span class="forecast-icon" aria-hidden="true">🌤️</span>
-          <p class="forecast-condition">Sunny</p><p class="forecast-temp">31° <span>25°</span></p>
-        </article>
-        <article class="forecast-card">
-          <p class="day">Sat</p><span class="forecast-icon" aria-hidden="true">☀️</span>
-          <p class="forecast-condition">Clear</p><p class="forecast-temp">32° <span>25°</span></p>
-        </article>
-        <article class="forecast-card">
-          <p class="day">Sun</p><span class="forecast-icon" aria-hidden="true">⛅</span>
-          <p class="forecast-condition">Partly cloudy</p><p class="forecast-temp">30° <span>24°</span></p>
-        </article>
-        <article class="forecast-card">
-          <p class="day">Mon</p><span class="forecast-icon" aria-hidden="true">🌦️</span>
-          <p class="forecast-condition">Showers</p><p class="forecast-temp">29° <span>24°</span></p>
-        </article>
-        <article class="forecast-card">
-          <p class="day">Tue</p><span class="forecast-icon" aria-hidden="true">🌧️</span>
-          <p class="forecast-condition">Rain</p><p class="forecast-temp">28° <span>23°</span></p>
-        </article>
-        <article class="forecast-card">
-          <p class="day">Wed</p><span class="forecast-icon" aria-hidden="true">⛅</span>
-          <p class="forecast-condition">Cloudy</p><p class="forecast-temp">30° <span>24°</span></p>
-        </article>
-        <article class="forecast-card">
-          <p class="day">Thu</p><span class="forecast-icon" aria-hidden="true">☀️</span>
-          <p class="forecast-condition">Sunny</p><p class="forecast-temp">31° <span>25°</span></p>
-        </article>
-      </div>
-    </section>
+      <div class="forecast-grid" id="forecast-grid" aria-live="polite"></div>
+      <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+   </section>
 
     <footer class="footer">
       <p>WeatherNow <span>·</span> A simple view of the sky.</p>
-      <p>Week 1 · HTML &amp; CSS</p>
+      <p>Week 2 · JavaScript rendering</p>
     </footer>
   </main>
 </body>
