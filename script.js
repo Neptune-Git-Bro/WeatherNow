@@ -295,7 +295,7 @@ try {
     setMessage("Showing your last saved forecast while we refresh the live data.");
   }
 } catch { /* Ignore invalid cache */ }
-loadPlace({ name: "Lagos", country: "Nigeria", latitude: 6.5244, longitude: 3.3792 });
+loadPlace(currentPlace || { name: "Lagos", country: "Nigeria", latitude: 6.5244, longitude: 3.3792 });
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
