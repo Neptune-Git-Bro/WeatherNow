@@ -122,7 +122,11 @@
 
       <footer class="footer"><a class="footer-brand" href="#home-dashboard">weather<span>now</span></a><span>See the day a little differently.</span><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo ↗</a></footer>
     </main>
+  <nav class="mobile-page-nav" aria-label="Quick navigation">
+<a href="./index.html">⌂<small>Home</small></a><a href="./hourly.html">◷<small>Hourly</small></a><a href="./forecast.html">▤<small>7 days</small></a><a href="./guide.html">✳<small>AI guide</small></a><a href="./settings.html">⚙<small>More</small></a>
+</nav>
   </div>
   <script>document.querySelectorAll('[data-scroll]').forEach(function(button){button.addEventListener('click',function(){var target=document.querySelector(button.dataset.scroll);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});});</script>
+<script>document.getElementById("theme-toggle-settings")?.addEventListener("click",()=>document.getElementById("theme-toggle")?.click());document.getElementById("unit-toggle-settings")?.addEventListener("click",()=>document.getElementById("unit-toggle")?.click());</script>
 </body>
 </html>
