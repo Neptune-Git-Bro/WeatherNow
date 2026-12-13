@@ -245,3 +245,13 @@ h1 span { color: var(--blue); }
   .forecast-actions { gap: 8px; }
   .unit-toggle { padding: 8px 11px; }
 }
+
+/* Week 3 live API loading and error feedback */
+.search-form button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+.search-message {
+  min-height: 18px;
+  line-height: 1.5;
+}
