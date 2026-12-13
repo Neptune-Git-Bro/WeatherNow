@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2c">
+  <meta name="description" content="WeatherNow — a clearer way to read the sky, plan your day and explore the week ahead.">
+  <title>WeatherNow — Read the sky.</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=2026-rebuild-2">
+  <script src="./script.js?v=2026-rebuild-1" defer></script>
+</head>
+<body data-page="hourly">
+  <div class="app-shell">
+    <aside class="side-panel" aria-label="Main navigation">
+      <a class="brand sidebar-brand" href="#home-dashboard" aria-label="WeatherNow home"><span class="brand-symbol">W</span><span>weather<span>now</span></span></a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+<a class="nav-button" href="./index.html"><span class="nav-glyph">◉</span>Home</a>
+<a class="nav-button" href="./hourly.html" class="nav-button is-active"><span class="nav-glyph">◷</span>Hourly forecast</a>
+<a class="nav-button" href="./forecast.html"><span class="nav-glyph">▤</span>7-day forecast</a>
+<a class="nav-button" href="./places.html"><span class="nav-glyph">⌖</span>Saved places</a>
+<a class="nav-button" href="./details.html"><span class="nav-glyph">☼</span>Weather details</a>
+<a class="nav-button" href="./guide.html"><span class="nav-glyph">✳</span>Weather AI guide</a>
+<a class="nav-button" href="./settings.html"><span class="nav-glyph">⚙</span>Settings</a>
+</nav>
+      <div class="side-bottom">
+        <div class="side-live"><i></i><span><b>LIVE DATA</b><small>Powered by Open-Meteo</small></span></div>
+        <button class="theme-side" type="button" data-scroll="#theme-toggle">Display settings <span>↗</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area" id="home-dashboard">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-symbol">W</span><b>weather<span>now</span></b></div>
+        <div class="topbar-context"><span class="topbar-dot"></span> WEATHER, WITHOUT THE GUESSWORK</div>
+        <div class="topbar-actions"><span class="top-date">YOUR DAILY OUTLOOK</span><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle theme">☾</button></div>
+      </header>
+
+      <section class="page-intro"><p class="eyebrow">WEATHERNOW / HOURLY</p><h1>Hourly forecast</h1><p>A closer look at the next 24 hours.</p><a class="back-home" href="./index.html">← Back to home</a></section>
+
+      <section class="search-zone" aria-label="Find a location">
+        <form class="search-form" id="search-form" role="search">
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <label class="visually-hidden" for="city-search">Search for a city</label>
+          <input id="city-search" name="city" type="search" placeholder="Search any city in the world…" autocomplete="off" required>
+          <button id="search-button" type="submit">Explore location <span>↗</span></button>
+        </form>
+        <div class="suggestions" id="city-suggestions" role="listbox" aria-label="Location suggestions" hidden></div>
+        <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="saved-section places-strip" aria-labelledby="saved-title">
+        <div class="strip-heading"><h2 id="saved-title">Your places</h2><span>Keep the places you care about close</span></div>
+        <div class="saved-list" id="saved-cities"><p class="muted small">Save a city to build your places list.</p></div>
+        <div class="recent-row" id="recent-row" hidden><span>RECENT</span><div id="recent-cities"></div></div>
+      </section>
+
+      <section class="current-weather weather-stage" id="current-weather" aria-labelledby="current-title">
+        <div class="stage-grain"></div>
+        <div class="stage-copy">
+          <div class="stage-kicker"><span class="live-pulse"></span> RIGHT NOW <span class="kicker-divider">/</span> LIVE CONDITIONS</div>
+          <h2 id="current-title">Finding your weather…</h2>
+          <p class="date-line" id="current-date">Preparing your local forecast</p>
+          <div class="condition-line"><span class="condition-dot"></span><span id="current-condition">Please wait</span></div>
+          <div class="temp-line"><div class="temperature" id="current-temperature">--°<span>C</span></div><div class="temp-extra"><span>FEELS LIKE</span><b id="feels-like">--°</b><button class="unit-toggle" id="unit-toggle" type="button">°C / °F</button></div></div>
+          <button class="save-button" id="save-city" type="button" aria-pressed="false">＋ <span>Save this place</span></button>
+        </div>
+        <div class="sky-art" aria-hidden="true"><div class="sky-orbit orbit-one"></div><div class="sky-orbit orbit-two"></div><div class="sky-sun"></div><div class="sky-cloud cloud-one"></div><div class="sky-cloud cloud-two"></div><div class="sky-stars">✦　·　✧</div><div class="current-icon" id="current-icon">🌤️</div><span class="sky-caption">THE SKY, RIGHT NOW</span></div>
+        <div class="weather-details stage-metrics">
+          <article class="detail"><span class="metric-icon">◌</span><div><p>Humidity</p><strong id="humidity">--%</strong></div></article>
+          <article class="detail"><span class="metric-icon">↗</span><div><p>Wind speed</p><strong id="wind-speed">-- km/h</strong></div></article>
+          <article class="detail"><span class="metric-icon">☼</span><div><p>UV index</p><strong id="uv-index">--</strong></div></article>
+          <article class="detail"><span class="metric-icon">◎</span><div><p>Visibility</p><strong id="visibility">-- km</strong></div></article>
+        </div>
+      </section>
+
+      <section class="home-tools" aria-label="Explore WeatherNow">
+<a class="tool-link" href="./hourly.html"><span>◷</span><b>Hourly forecast</b><small>Explore the next 24 hours</small><i>↗</i></a>
+<a class="tool-link" href="./forecast.html"><span>▤</span><b>7-day forecast</b><small>Plan the week ahead</small><i>↗</i></a>
+<a class="tool-link" href="./details.html"><span>☼</span><b>Weather details</b><small>Wind, UV, rain and daylight</small><i>↗</i></a>
+<a class="tool-link" href="./guide.html"><span>✳</span><b>Weather AI guide</b><small>Advice based on your forecast</small><i>↗</i></a>
+<a class="tool-link" href="./places.html"><span>⌖</span><b>Saved places</b><small>Manage your favourite cities</small><i>↗</i></a>
+<a class="tool-link" href="./settings.html"><span>⚙</span><b>Settings</b><small>Theme and temperature units</small><i>↗</i></a>
+</section>
+      <section class="section-block hourly-section" aria-labelledby="hourly-title">
+        <div class="section-heading"><div><p class="eyebrow">THE NEXT 24 HOURS</p><h2 id="hourly-title">The day, hour by hour</h2></div><span class="section-note">A closer look at what's coming</span></div>
+        <div class="hourly-track"><div class="hourly-scroll" id="hourly-forecast"><p class="muted">Your hourly forecast will appear here.</p></div></div>
+      </section>
+
+      <section class="section-block week-section" aria-labelledby="forecast-title">
+        <div class="section-heading"><div><p class="eyebrow">LOOKING AHEAD</p><h2 id="forecast-title">The week in view</h2></div><span class="section-note">Seven days, one clear picture</span></div>
+        <div class="forecast-grid" id="forecast-grid"></div>
+      </section>
+
+      <section class="lower-grid" aria-label="Sun, rain and wind details">
+        <article class="sun-card">
+          <div class="lower-card-heading"><span class="lower-icon">☼</span><div><p>DAYLIGHT</p><h3>Sunrise & sunset</h3></div></div>
+          <div class="sun-times"><div><span>FIRST LIGHT</span><strong id="sunrise">--:--</strong></div><div class="sun-arc"><i></i></div><div><span>LAST LIGHT</span><strong id="sunset">--:--</strong></div></div>
+          <div class="sun-foot">Make the most of the daylight.</div>
+        </article>
+        <article class="conditions-card">
+          <div class="lower-card-heading"><span class="lower-icon">◌</span><div><p>CONDITIONS TO WATCH</p><h3>Today's details</h3></div></div>
+          <div class="condition-stat"><span>Rain chance</span><strong id="rain-probability">--%</strong></div>
+          <div class="condition-stat"><span>Wind gusts</span><strong id="wind-gusts">-- km/h</strong></div>
+          <p class="wind-direction" id="wind-direction">Wind direction unavailable</p>
+        </article>
+      </section>
+
+      <section class="assistant-card" aria-labelledby="assistant-title">
+        <div class="assistant-top"><div class="assistant-emblem">✳</div><div><p class="eyebrow">A LITTLE HELP FROM THE FORECAST</p><h2 id="assistant-title">Your weather guide</h2></div><span class="guide-tag">BUILT IN · FREE</span></div>
+        <p class="assistant-summary" id="assistant-summary">Useful advice based on the weather where you are.</p>
+        <div class="advice-list" id="assistant-advice"><p class="muted">Waiting for the forecast…</p></div>
+        <p class="assistant-footnote">Guidance is generated from current Open-Meteo forecast data. It is not an emergency alert service.</p>
+      </section>
+
+      <footer class="footer"><a class="footer-brand" href="#home-dashboard">weather<span>now</span></a><span>See the day a little differently.</span><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Weather data by Open-Meteo ↗</a></footer>
+    </main>
+  </div>
+  <script>document.querySelectorAll('[data-scroll]').forEach(function(button){button.addEventListener('click',function(){var target=document.querySelector(button.dataset.scroll);if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});});</script>
+</body>
+</html>
