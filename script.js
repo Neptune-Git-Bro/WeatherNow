@@ -317,6 +317,8 @@ function renderDashboard() {
 }
 function isSaved(place) { return savedCities.some((item) => cityKey(item) === cityKey(place)); }
 function renderSaved() {
+  const quickCities = $("quick-city-list");
+  if (quickCities) quickCities.innerHTML = savedCities.length ? savedCities.map((place) => '<button type="button" class="quick-city-button" data-quick-city="' + escapeHTML(cityKey(place)) + '"><strong>' + escapeHTML(place.name) + '</strong><small>' + escapeHTML([place.admin1, place.country].filter(Boolean).join(", ")) + '</small></button>').join("") : '<p class="quick-empty">Save a city and it will appear here.</p>';
   if (!savedCities.length) {
     el.saved.innerHTML = '<p class="muted small">Save a city to keep it close.</p>';
     return;
@@ -394,11 +396,17 @@ el.recent.addEventListener("click", (event) => {
   if (place) loadPlace(place);
 });
 
+document.querySelector(".quick-rail")?.addEventListener("click", (event) => {
+  const cityButton = event.target.closest("[data-quick-city]");
+  if (!cityButton) return;
+  const place = findStoredPlace(cityButton.dataset.quickCity, savedCities);
+  if (place) loadPlace(place);
+});
 document.querySelectorAll("[data-scroll]").forEach((button) => {
   button.addEventListener("click", () => {
     const target = document.querySelector(button.dataset.scroll);
     if (!target) return;
-    document.querySelectorAll(".nav-button").forEach((item) => item.classList.toggle("is-active", item === button));
+    document.querySelectorAll(".nav-button").forEach((item) => item.classList.toggle("is-active", item.dataset.scroll === button.dataset.scroll));
     target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"start"});
     if (button.dataset.scroll === "#theme-toggle") setTimeout(() => $("theme-toggle")?.focus(), 350);
   });
