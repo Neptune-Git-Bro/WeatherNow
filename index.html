@@ -13,18 +13,20 @@
   <link rel="stylesheet" href="./style.css?v=2026-rebuild-2">
   <script src="./script.js?v=2026-rebuild-1" defer></script>
 </head>
-<body>
+<body data-page="home">
   <div class="app-shell">
     <aside class="side-panel" aria-label="Main navigation">
       <a class="brand sidebar-brand" href="#home-dashboard" aria-label="WeatherNow home"><span class="brand-symbol">W</span><span>weather<span>now</span></span></a>
       <div class="side-label">YOUR SPACE</div>
-      <nav class="side-nav">
-        <button class="nav-button is-active" type="button" data-scroll="#current-weather"><span class="nav-glyph">◉</span>Today</button>
-        <button class="nav-button" type="button" data-scroll="#hourly-title"><span class="nav-glyph">◷</span>Hourly</button>
-        <button class="nav-button" type="button" data-scroll="#forecast-title"><span class="nav-glyph">▤</span>7 days</button>
-        <button class="nav-button" type="button" data-scroll="#saved-title"><span class="nav-glyph">⌖</span>Places</button>
-        <button class="nav-button" type="button" data-scroll="#assistant-title"><span class="nav-glyph">✳</span>Weather guide</button>
-      </nav>
+      <nav class="side-nav" aria-label="Main navigation">
+<a class="nav-button is-active" href="./index.html"><span class="nav-glyph">◉</span>Home</a>
+<a class="nav-button" href="./hourly.html"><span class="nav-glyph">◷</span>Hourly forecast</a>
+<a class="nav-button" href="./forecast.html"><span class="nav-glyph">▤</span>7-day forecast</a>
+<a class="nav-button" href="./places.html"><span class="nav-glyph">⌖</span>Saved places</a>
+<a class="nav-button" href="./details.html"><span class="nav-glyph">☼</span>Weather details</a>
+<a class="nav-button" href="./guide.html"><span class="nav-glyph">✳</span>Weather AI guide</a>
+<a class="nav-button" href="./settings.html"><span class="nav-glyph">⚙</span>Settings</a>
+</nav>
       <div class="side-bottom">
         <div class="side-live"><i></i><span><b>LIVE DATA</b><small>Powered by Open-Meteo</small></span></div>
         <button class="theme-side" type="button" data-scroll="#theme-toggle">Display settings <span>↗</span></button>
@@ -79,6 +81,14 @@
         </div>
       </section>
 
+      <section class="home-tools" aria-label="Explore WeatherNow">
+<a class="tool-link" href="./hourly.html"><span>◷</span><b>Hourly forecast</b><small>Explore the next 24 hours</small><i>↗</i></a>
+<a class="tool-link" href="./forecast.html"><span>▤</span><b>7-day forecast</b><small>Plan the week ahead</small><i>↗</i></a>
+<a class="tool-link" href="./details.html"><span>☼</span><b>Weather details</b><small>Wind, UV, rain and daylight</small><i>↗</i></a>
+<a class="tool-link" href="./guide.html"><span>✳</span><b>Weather AI guide</b><small>Advice based on your forecast</small><i>↗</i></a>
+<a class="tool-link" href="./places.html"><span>⌖</span><b>Saved places</b><small>Manage your favourite cities</small><i>↗</i></a>
+<a class="tool-link" href="./settings.html"><span>⚙</span><b>Settings</b><small>Theme and temperature units</small><i>↗</i></a>
+</section>
       <section class="section-block hourly-section" aria-labelledby="hourly-title">
         <div class="section-heading"><div><p class="eyebrow">THE NEXT 24 HOURS</p><h2 id="hourly-title">The day, hour by hour</h2></div><span class="section-note">A closer look at what's coming</span></div>
         <div class="hourly-track"><div class="hourly-scroll" id="hourly-forecast"><p class="muted">Your hourly forecast will appear here.</p></div></div>
