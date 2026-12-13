@@ -149,3 +149,13 @@ body[data-page]:not([data-page="home"]) .welcome-row{padding-top:28px}
 
 .mobile-page-nav{display:none}
 @media(max-width:760px){.side-panel{display:none}.main-area{width:100%;margin:0;padding:0 18px 100px}.mobile-page-nav{position:fixed;z-index:50;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;gap:4px;padding:9px 6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 35px #14253b25}.mobile-page-nav a{display:grid;justify-items:center;gap:3px;min-width:0;flex:1;color:var(--muted);font-size:18px;text-decoration:none}.mobile-page-nav small{font-size:9px;font-weight:700}.mobile-page-nav a:focus,.mobile-page-nav a:hover{color:var(--accent)}.topbar{height:64px}.mobile-brand{display:flex;align-items:center;gap:8px}.mobile-brand b{font:800 16px "Manrope"}.topbar-context,.top-date{display:none}}
+
+/* Homepage feature links: full-width horizontal rows, stacked vertically */
+.home-tools{display:flex;flex-direction:column;gap:10px;padding:22px 0}
+.tool-link{display:flex;align-items:center;gap:16px;min-height:76px;width:100%;padding:14px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+.tool-link:hover{transform:translateX(3px);border-color:var(--accent);background:var(--surface-raised,var(--surface))}
+.tool-link>span{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:var(--accent-soft);font-size:21px;color:var(--accent)}
+.tool-link b{font:700 14px "Manrope",sans-serif;color:var(--text);white-space:nowrap}
+.tool-link small{margin-left:auto;color:var(--muted);font-size:11px;text-align:right}
+.tool-link i{display:none!important}
+@media(max-width:620px){.home-tools{display:flex;flex-direction:column;gap:9px;padding:18px 0}.tool-link{display:flex;min-height:68px;padding:12px 14px;gap:12px}.tool-link>span{flex-basis:38px;width:38px;height:38px;font-size:19px}.tool-link b{font-size:12px;white-space:normal}.tool-link small{font-size:10px;max-width:42%;line-height:1.35}.tool-link:hover{transform:none}}
