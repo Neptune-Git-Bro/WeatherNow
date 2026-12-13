@@ -126,3 +126,23 @@
   .forecast-card{min-height:145px}
   .forecast-card .forecast-condition{font-size:10px}
 }
+
+/* Dedicated page navigation: one feature per page */
+.side-nav{gap:6px}.side-nav .nav-button{text-decoration:none}
+.page-intro{padding:34px 0 25px}.page-intro h1{margin:0;font:800 clamp(32px,4vw,48px)/1.08 "Manrope",sans-serif;letter-spacing:-2px}.page-intro>p:not(.eyebrow){color:var(--muted);font-size:13px}.back-home{display:inline-flex;margin-top:10px;color:var(--accent);font-size:12px;font-weight:700;text-decoration:none}
+.home-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:25px 0}
+.tool-link{position:relative;display:grid;gap:8px;min-height:126px;padding:18px;border:1px solid var(--line);border-radius:17px;background:var(--surface);text-decoration:none;transition:transform .2s,border-color .2s}
+.tool-link:hover{transform:translateY(-3px);border-color:var(--accent)}
+.tool-link>span{font-size:22px;color:var(--accent)}.tool-link b{font:700 14px "Manrope"}.tool-link small{color:var(--muted);font-size:11px}.tool-link i{position:absolute;right:16px;top:16px;color:var(--accent);font-style:normal}
+body[data-page="hourly"] .hourly-section,body[data-page="forecast"] .week-section,body[data-page="places"] .saved-section,body[data-page="details"] .lower-grid,body[data-page="guide"] .assistant-card{display:block}
+body[data-page="hourly"] .search-zone,body[data-page="hourly"] .saved-section,body[data-page="hourly"] .weather-stage,body[data-page="hourly"] .week-section,body[data-page="hourly"] .lower-grid,body[data-page="hourly"] .assistant-card,body[data-page="hourly"] .home-tools,
+body[data-page="forecast"] .search-zone,body[data-page="forecast"] .saved-section,body[data-page="forecast"] .weather-stage,body[data-page="forecast"] .hourly-section,body[data-page="forecast"] .lower-grid,body[data-page="forecast"] .assistant-card,body[data-page="forecast"] .home-tools,
+body[data-page="places"] .search-zone,body[data-page="places"] .weather-stage,body[data-page="places"] .hourly-section,body[data-page="places"] .week-section,body[data-page="places"] .lower-grid,body[data-page="places"] .assistant-card,body[data-page="places"] .home-tools,
+body[data-page="details"] .search-zone,body[data-page="details"] .saved-section,body[data-page="details"] .weather-stage,body[data-page="details"] .hourly-section,body[data-page="details"] .week-section,body[data-page="details"] .assistant-card,body[data-page="details"] .home-tools,
+body[data-page="guide"] .search-zone,body[data-page="guide"] .saved-section,body[data-page="guide"] .weather-stage,body[data-page="guide"] .hourly-section,body[data-page="guide"] .week-section,body[data-page="guide"] .lower-grid,body[data-page="guide"] .home-tools,
+body[data-page="settings"] .search-zone,body[data-page="settings"] .saved-section,body[data-page="settings"] .weather-stage,body[data-page="settings"] .hourly-section,body[data-page="settings"] .week-section,body[data-page="settings"] .lower-grid,body[data-page="settings"] .assistant-card,body[data-page="settings"] .home-tools{display:none!important}
+body[data-page="home"] .hourly-section,body[data-page="home"] .week-section,body[data-page="home"] .lower-grid,body[data-page="home"] .assistant-card{display:none!important}
+body[data-page]:not([data-page="home"]) .welcome-row{padding-top:28px}
+.settings-page{display:grid;gap:12px;padding:15px 0 35px}.setting-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.setting-row b{font:700 14px "Manrope"}.setting-row p{margin:5px 0 0;color:var(--muted);font-size:11px}.setting-unit{background:var(--accent-soft);color:var(--accent);border:0;padding:10px 14px;border-radius:20px}
+@media(max-width:900px){.home-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.home-tools{grid-template-columns:1fr 1fr;gap:9px}.tool-link{min-height:118px;padding:14px}.tool-link b{font-size:12px}.tool-link small{font-size:10px}.page-intro{padding:25px 0 18px}}
