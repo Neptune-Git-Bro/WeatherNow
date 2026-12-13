@@ -142,7 +142,9 @@ function renderCurrent(data, hourly) {
   el.humidity.textContent = Math.round(c.relative_humidity_2m) + "%";
   el.wind.textContent = speed(c.wind_speed_10m);
   el.uv.textContent = c.uv_index == null ? "Unavailable" : c.uv_index.toFixed(1);
-  const visibilityIndex = hourly.time.findIndex((time) => time.slice(0, 13) === c.time.slice(0, 13));\n  const visibility = visibilityIndex >= 0 ? hourly.visibility?.[visibilityIndex] : null;\n  el.visibility.textContent = visibility == null ? "Unavailable" : (visibility / 1000).toFixed(1) + " km";
+  const visibilityIndex = hourly.time.findIndex((time) => time.slice(0, 13) === c.time.slice(0, 13));
+  const visibility = visibilityIndex >= 0 ? hourly.visibility?.[visibilityIndex] : null;
+  el.visibility.textContent = visibility == null ? "Unavailable" : (visibility / 1000).toFixed(1) + " km";
   el.gusts.textContent = speed(c.wind_gusts_10m);
   el.direction.textContent = directionName(c.wind_direction_10m);
   el.save.setAttribute("aria-pressed", String(isSaved(currentPlace)));
