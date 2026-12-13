@@ -3,83 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="WeatherNow is a live city weather dashboard showing current conditions and a seven-day forecast.">
-  <title>WeatherNow | Live City Weather</title>
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="description" content="WeatherNow gives you live weather, hourly forecasts, saved cities and practical weather advice.">
+  <title>WeatherNow — Your weather, clearly.</title>
+  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=week4-refresh-3">
+  <link rel="stylesheet" href="week4-polish.css?v=dashboard-redesign-2">
+
+  <script src="script.js?v=week4-refresh-5" defer></script>
 </head>
 <body>
   <main class="dashboard">
+    <aside class="app-sidebar" aria-label="WeatherNow navigation">
+      <a class="brand sidebar-brand" href="#" aria-label="WeatherNow home"><span class="brand-icon">☀</span><span>Weather<span class="brand-accent">Now</span></span></a>
+      <p class="sidebar-caption">WORKSPACE</p>
+      <nav class="side-nav">
+        <button class="nav-button is-active" type="button" data-scroll="#hourly-title"><span>▥</span>Forecast</button>
+        <button class="nav-button" type="button" data-scroll="#saved-title"><span>⌖</span>My Cities</button>
+        <button class="nav-button" type="button" data-scroll="#assistant-title"><span>✦</span>Assistant</button>
+        <button class="nav-button" type="button" data-scroll="#theme-toggle"><span>⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-live"><span class="live-label"><i></i> LIVE WEATHER</span></div>
+    </aside>
+    <div class="app-main-content">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="WeatherNow home">
-        <span class="brand-icon" aria-hidden="true">☀</span>
-        <span>Weather<span class="brand-accent">Now</span></span>
-      </a>
-      <span class="edition">YOUR DAILY WEATHER</span>
+      <a class="brand" href="#" aria-label="WeatherNow home"><span class="brand-icon">☀</span><span>Weather<span class="brand-accent">Now</span></span></a>
+      <div class="top-actions">
+        <span class="live-label"><i></i> LIVE WEATHER</span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle colour theme">☾</button>
+      </div>
     </header>
 
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">CITY WEATHER DASHBOARD</p>
-      <h1 id="page-title">Good morning, <span>weather watcher.</span></h1>
-      <p class="intro-copy">A little forecast goes a long way. Here's what's happening outside.</p>
+    <section class="intro home-hero" id="home-dashboard">
+      <p class="eyebrow">YOUR WEATHER DASHBOARD</p>
+      <h1>Good weather starts with <span>a better plan.</span></h1>
+      <p class="intro-copy">Your local conditions, the next 24 hours and the week ahead — all in one place.</p>
     </section>
 
-    <form class="search-form" role="search">
+    <form class="search-form" id="search-form" role="search">
       <label class="visually-hidden" for="city-search">Search for a city</label>
-      <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="city-search" name="city" type="search" placeholder="Search a city..." autocomplete="off" required>
-      <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+      <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></span>
+      <input id="city-search" name="city" type="search" placeholder="Search city or town..." autocomplete="off" required>
+      <button id="search-button" type="submit">Search</button>
     </form>
+    <div class="suggestions" id="city-suggestions" role="listbox" aria-label="Location suggestions" hidden></div>
+    <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
 
-    <section class="current-weather panel" aria-labelledby="current-title">
-      <div class="current-main">
+    <section class="saved-section" aria-labelledby="saved-title">
+      <div class="mini-heading"><h2 id="saved-title">Your places</h2><span>Saved cities</span></div>
+      <div class="saved-list" id="saved-cities"><p class="muted small">Save a city to keep it close.</p></div>
+      <div class="recent-row" id="recent-row" hidden><span>Recent:</span><div id="recent-cities"></div></div>
+    </section>
+
+    <section class="current-weather panel" id="current-weather" aria-labelledby="current-title">
+      <div class="current-top">
         <div>
           <p class="eyebrow light-eyebrow">CURRENT WEATHER</p>
           <h2 id="current-title">Loading weather...</h2>
-          <p class="date-line" id="current-date">Please wait</p>
-          <p class="condition" id="current-condition">Getting the latest conditions</p>
+          <p class="date-line" id="current-date">Getting your local forecast</p>
+          <p class="condition" id="current-condition">Please wait</p>
         </div>
-        <div class="weather-art" id="current-icon" aria-hidden="true">🌤️</div>
+        <div class="current-icon" id="current-icon" aria-hidden="true">🌤️</div>
       </div>
-      <div class="temperature-block">
-        <p class="temperature" id="current-temperature">--<span>°C</span></p>
-        <p class="feels-like" id="feels-like">Feels like --°C</p>
+      <div class="temperature-row">
+        <div class="temperature" id="current-temperature">--°<span>C</span></div>
+        <div class="temp-side"><p id="feels-like">Feels like --°</p><button class="unit-toggle" id="unit-toggle" type="button">°C / °F</button></div>
+        <button class="save-button" id="save-city" type="button" aria-pressed="false">☆ <span>Save city</span></button>
       </div>
       <div class="weather-details">
-        <article class="detail">
-          <span class="detail-icon" aria-hidden="true">💨</span>
-          <div><p class="detail-label">Wind speed</p><p class="detail-value" id="wind-speed">-- km/h</p></div>
-        </article>
-        <article class="detail">
-          <span class="detail-icon" aria-hidden="true">💧</span>
-          <div><p class="detail-label">Humidity</p><p class="detail-value" id="humidity">--%</p></div>
-        </article>
-        <article class="detail">
-          <span class="detail-icon" aria-hidden="true">☀️</span>
-          <div><p class="detail-label">UV index</p><p class="detail-value" id="uv-index">--</p></div>
-        </article>
+        <article class="detail"><span>💧</span><div><p>Humidity</p><strong id="humidity">--%</strong></div></article>
+        <article class="detail"><span>💨</span><div><p>Wind</p><strong id="wind-speed">-- km/h</strong></div></article>
+        <article class="detail"><span>☀️</span><div><p>UV index</p><strong id="uv-index">--</strong></div></article>
+        <article class="detail"><span>👁️</span><div><p>Visibility</p><strong id="visibility">-- km</strong></div></article>
       </div>
     </section>
 
-    <section class="forecast-section" aria-labelledby="forecast-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">PLAN AHEAD</p>
-          <h2 id="forecast-title">7-day forecast</h2>
-        </div>
-        <div class="forecast-actions"><span class="forecast-note">The week at a glance</span><button class="unit-toggle" id="unit-toggle" type="button" aria-label="Switch temperature unit">Show °F</button></div>
-      </div>
-      <div class="forecast-grid" id="forecast-grid" aria-live="polite"></div>
-      <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
+    <section class="section-block" aria-labelledby="hourly-title">
+      <div class="section-heading"><div><p class="eyebrow">THE NEXT 24 HOURS</p><h2 id="hourly-title">Hourly forecast</h2></div><span class="section-hint">Temperature & rain chance</span></div>
+      <div class="hourly-scroll" id="hourly-forecast"><p class="muted">Hourly forecast will appear here.</p></div>
     </section>
 
-    <footer class="footer">
-      <p>WeatherNow <span>·</span> Live weather, wherever you are.</p>
-      <p>Week 3 · Open-Meteo API</p>
-    </footer>
+    <section class="section-block" aria-labelledby="forecast-title">
+      <div class="section-heading"><div><p class="eyebrow">PLAN YOUR WEEK</p><h2 id="forecast-title">7-day forecast</h2></div><span class="section-hint">Daily outlook</span></div>
+      <div class="forecast-grid" id="forecast-grid"></div>
+    </section>
+
+    <section class="details-grid" aria-label="More weather details">
+      <article class="info-card"><div class="info-card-head"><span>🌅</span><div><p>Sunrise</p><strong id="sunrise">--:--</strong></div></div><div class="subtle-line">First light of the day</div></article>
+      <article class="info-card"><div class="info-card-head"><span>🌇</span><div><p>Sunset</p><strong id="sunset">--:--</strong></div></div><div class="subtle-line">Daylight comes to an end</div></article>
+      <article class="info-card"><div class="info-card-head"><span>🌧️</span><div><p>Rain probability</p><strong id="rain-probability">--%</strong></div></div><div class="subtle-line">Highest chance today</div></article>
+      <article class="info-card"><div class="info-card-head"><span>🌬️</span><div><p>Wind gusts</p><strong id="wind-gusts">-- km/h</strong></div></div><div class="subtle-line" id="wind-direction">Wind direction unavailable</div></article>
+    </section>
+
+    <section class="assistant-card" aria-labelledby="assistant-title">
+      <div class="assistant-heading"><div class="assistant-mark">✦</div><div><p class="eyebrow">YOUR BUILT-IN WEATHER GUIDE</p><h2 id="assistant-title">Smart Weather Assistant</h2></div><span class="free-tag">Built in · Free</span></div>
+      <p class="assistant-summary" id="assistant-summary">Your practical daily weather guide will appear when the forecast loads.</p>
+      <div class="advice-list" id="assistant-advice"><p class="muted">Waiting for weather data...</p></div>
+      <p class="assistant-footnote">Advice is generated from the weather information currently provided by Open-Meteo. It is guidance, not an emergency alert service.</p>
+    </section>
+
+    <footer class="footer"><p><strong>WeatherNow</strong> · Know the weather. Own your day.</p><p>Live data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p></footer>
+    </div>
+    <aside class="quick-rail" aria-label="Quick access">
+      <div class="quick-rail-head"><span class="quick-kicker">QUICK ACCESS</span><h2>Your weather space</h2><p>Jump straight to what you need.</p></div>
+      <div class="quick-actions">
+        <button type="button" data-scroll="#hourly-title"><span>◷</span><span><strong>Hourly forecast</strong><small>Next 24 hours</small></span><b>↗</b></button>
+        <button type="button" data-scroll="#forecast-title"><span>▦</span><span><strong>Weekly forecast</strong><small>Next 7 days</small></span><b>↗</b></button>
+        <button type="button" data-scroll="#assistant-title"><span>✦</span><span><strong>Weather assistant</strong><small>Advice for your day</small></span><b>↗</b></button>
+        <button type="button" data-scroll="#theme-toggle"><span>☼</span><span><strong>Preferences</strong><small>Theme and display</small></span><b>↗</b></button>
+      </div>
+      <div class="quick-cities-head"><h3>Saved cities</h3><span>YOUR PLACES</span></div>
+      <div class="quick-city-list" id="quick-city-list"><p class="quick-empty">Save a city and it will appear here.</p></div>
+      <div class="quick-rail-note"><span class="quick-live-dot"></span> Live weather updates</div>
+    </aside>
   </main>
 </body>
 </html>
