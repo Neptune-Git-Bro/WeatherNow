@@ -90,8 +90,8 @@ async function fetchWeather(place) {
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.search = new URLSearchParams({
     latitude: place.latitude, longitude: place.longitude,
-    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index,visibility",
-    hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m",
+    current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index",
+    hourly: "temperature_2m,precipitation_probability,weather_code,wind_speed_10m,visibility",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,uv_index_max,wind_speed_10m_max",
     temperature_unit: "celsius", wind_speed_unit: "kmh", timezone: "auto", forecast_days: "7", forecast_hours: "24"
   });
@@ -130,7 +130,7 @@ async function loadPlace(place, message = "") {
     el.button.innerHTML = 'Search <span aria-hidden="true">→</span>';
   }
 }
-function renderCurrent(data) {
+function renderCurrent(data, hourly) {
   const c = data.current;
   const info = weatherInfo(c.weather_code, c.is_day === 1);
   el.title.textContent = cityLabel(currentPlace);
@@ -142,7 +142,7 @@ function renderCurrent(data) {
   el.humidity.textContent = Math.round(c.relative_humidity_2m) + "%";
   el.wind.textContent = speed(c.wind_speed_10m);
   el.uv.textContent = c.uv_index == null ? "Unavailable" : c.uv_index.toFixed(1);
-  el.visibility.textContent = c.visibility == null ? "Unavailable" : (c.visibility / 1000).toFixed(1) + " km";
+  const visibilityIndex = hourly.time.findIndex((time) => time.slice(0, 13) === c.time.slice(0, 13));\n  const visibility = visibilityIndex >= 0 ? hourly.visibility?.[visibilityIndex] : null;\n  el.visibility.textContent = visibility == null ? "Unavailable" : (visibility / 1000).toFixed(1) + " km";
   el.gusts.textContent = speed(c.wind_gusts_10m);
   el.direction.textContent = directionName(c.wind_direction_10m);
   el.save.setAttribute("aria-pressed", String(isSaved(currentPlace)));
@@ -196,7 +196,7 @@ function buildAdvice(data) {
 function renderDashboard() {
   if (!weatherData) return;
   const data = weatherData.data;
-  renderCurrent(data);
+  renderCurrent(data.current, data.hourly);
   renderHourly(data.hourly);
   renderDaily(data.daily);
   renderSunAndRain(data.daily);
