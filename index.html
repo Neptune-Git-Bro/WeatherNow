@@ -21,8 +21,7 @@
       <a class="brand sidebar-brand" href="#" aria-label="WeatherNow home"><span class="brand-icon">☀</span><span>Weather<span class="brand-accent">Now</span></span></a>
       <p class="sidebar-caption">WORKSPACE</p>
       <nav class="side-nav">
-        <button class="nav-button is-active" type="button" data-scroll="#current-weather"><span>⌂</span>Home</button>
-        <button class="nav-button" type="button" data-scroll="#hourly-title"><span>▥</span>Forecast</button>
+        <button class="nav-button is-active" type="button" data-scroll="#hourly-title"><span>▥</span>Forecast</button>
         <button class="nav-button" type="button" data-scroll="#saved-title"><span>⌖</span>My Cities</button>
         <button class="nav-button" type="button" data-scroll="#assistant-title"><span>✦</span>Assistant</button>
         <button class="nav-button" type="button" data-scroll="#theme-toggle"><span>⚙</span>Settings</button>
@@ -108,6 +107,18 @@
 
     <footer class="footer"><p><strong>WeatherNow</strong> · Know the weather. Own your day.</p><p>Live data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p></footer>
     </div>
+    <aside class="quick-rail" aria-label="Quick access">
+      <div class="quick-rail-head"><span class="quick-kicker">QUICK ACCESS</span><h2>Your weather space</h2><p>Jump straight to what you need.</p></div>
+      <div class="quick-actions">
+        <button type="button" data-scroll="#hourly-title"><span>◷</span><span><strong>Hourly forecast</strong><small>Next 24 hours</small></span><b>↗</b></button>
+        <button type="button" data-scroll="#forecast-title"><span>▦</span><span><strong>Weekly forecast</strong><small>Next 7 days</small></span><b>↗</b></button>
+        <button type="button" data-scroll="#assistant-title"><span>✦</span><span><strong>Weather assistant</strong><small>Advice for your day</small></span><b>↗</b></button>
+        <button type="button" data-scroll="#theme-toggle"><span>☼</span><span><strong>Preferences</strong><small>Theme and display</small></span><b>↗</b></button>
+      </div>
+      <div class="quick-cities-head"><h3>Saved cities</h3><span>YOUR PLACES</span></div>
+      <div class="quick-city-list" id="quick-city-list"><p class="quick-empty">Save a city and it will appear here.</p></div>
+      <div class="quick-rail-note"><span class="quick-live-dot"></span> Live weather updates</div>
+    </aside>
   </main>
 </body>
 </html>
