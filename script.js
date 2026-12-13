@@ -394,6 +394,20 @@ el.recent.addEventListener("click", (event) => {
   if (place) loadPlace(place);
 });
 
+document.querySelectorAll("[data-scroll]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = document.querySelector(button.dataset.scroll);
+    if (!target) return;
+    document.querySelectorAll(".nav-button").forEach((item) => item.classList.toggle("is-active", item === button));
+    target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",block:"start"});
+    if (button.dataset.scroll === "#theme-toggle") setTimeout(() => $("theme-toggle")?.focus(), 350);
+  });
+});
+document.querySelector(".sidebar-brand")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  document.querySelector("#current-weather")?.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
 initTheme();
 el.unit.textContent = unit === "C" ? "°C / °F" : "°F / °C";
 renderSaved();
