@@ -130,8 +130,7 @@ async function loadPlace(place, message = "") {
     el.button.innerHTML = 'Search <span aria-hidden="true">→</span>';
   }
 }
-function renderCurrent(data, hourly = weatherData?.data?.hourly) {
-  const c = data.current;
+function renderCurrent(c, hourly = weatherData?.data?.hourly) {
   const info = weatherInfo(c.weather_code, c.is_day === 1);
   el.title.textContent = cityLabel(currentPlace);
   el.date.textContent = new Date(c.time).toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
@@ -257,7 +256,7 @@ el.save.addEventListener("click", () => {
   else savedCities.unshift(currentPlace);
   writeStore(STORE.saved, savedCities);
   renderSaved();
-  renderCurrent(weatherData.data);
+  renderCurrent(weatherData.data.current, weatherData.data.hourly);
 });
 el.saved.addEventListener("click", (event) => {
   const remove = event.target.closest("[data-remove]");
