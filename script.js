@@ -127,7 +127,7 @@ async function loadPlace(place, message = "") {
   } finally {
     isLoading = false;
     el.button.disabled = false;
-    el.button.innerHTML = 'Search <span aria-hidden="true">→</span>';
+    el.button.textContent = "Search";
   }
 }
 function renderCurrent(c, hourly = weatherData?.data?.hourly) {
@@ -233,7 +233,7 @@ el.form.addEventListener("submit", async (event) => {
   } catch (error) {
     isLoading = false;
     el.button.disabled = false;
-    el.button.innerHTML = 'Search <span aria-hidden="true">→</span>';
+    el.button.textContent = "Search";
     setMessage(error.message, "error");
   }
 });
@@ -265,7 +265,7 @@ el.saved.addEventListener("click", (event) => {
     if (index >= 0) savedCities.splice(index, 1);
     writeStore(STORE.saved, savedCities);
     renderSaved();
-    if (currentPlace) renderCurrent(weatherData.data);
+    if (currentPlace && weatherData?.data) renderCurrent(weatherData.data.current, weatherData.data.hourly);
     return;
   }
   const button = event.target.closest("[data-city]");
