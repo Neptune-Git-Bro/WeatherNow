@@ -79,3 +79,81 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 }
 @media(max-width:360px){.live-label{display:none}.free-tag{display:none}.details-grid{grid-template-columns:1fr 1fr}.save-button{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Week 4 visual polish: clearer search, premium weather panel and smoother forecasts */
+.search-form{
+  gap:13px;padding:8px 9px 8px 16px;border-radius:17px;
+  box-shadow:0 8px 24px rgba(31,55,90,.055);
+  transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.search-form:focus-within{
+  border-color:var(--blue);
+  box-shadow:0 0 0 4px rgba(52,120,229,.10),0 10px 26px rgba(31,55,90,.07);
+}
+.search-icon{display:grid;place-items:center;flex:0 0 21px;color:var(--muted)}
+.search-icon svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.search-form button{min-height:43px;padding:11px 21px;border-radius:12px;transition:transform .18s,background .18s,box-shadow .18s}
+.search-form button:hover{filter:none;background:var(--blue-dark);box-shadow:0 5px 13px rgba(52,120,229,.2);transform:translateY(-1px)}
+.search-form button:active{transform:translateY(0)}
+.saved-chip,.recent-chip,.icon-button,.unit-toggle,.save-button,.info-card,.assistant-card{
+  transition:transform .2s,border-color .2s,box-shadow .2s,background .2s;
+}
+.saved-chip:hover,.info-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.recent-chip:hover{filter:brightness(.97);transform:translateY(-1px)}
+.icon-button:hover{border-color:var(--blue);transform:translateY(-1px)}
+.panel{
+  isolation:isolate;
+  background:linear-gradient(120deg,var(--hero-a) 0%,var(--hero-b) 57%,var(--hero-c) 100%);
+  box-shadow:0 22px 48px rgba(35,104,190,.2);
+}
+.panel:before{
+  content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-105px;bottom:-235px;
+  border-radius:50%;background:rgba(255,255,255,.10);filter:blur(2px);pointer-events:none;
+}
+.current-top,.temperature-row,.weather-details{position:relative;z-index:1}
+.temperature{ text-shadow:0 5px 18px rgba(13,43,86,.16) }
+.weather-details{gap:10px}
+.detail{
+  min-width:0;padding:11px 10px;border:1px solid rgba(255,255,255,.14);
+  border-radius:13px;background:rgba(255,255,255,.085);
+  backdrop-filter:blur(8px);
+}
+.detail p{font-size:10px;letter-spacing:.15px}
+.detail strong{font-size:14px}
+.hourly-scroll{
+  scroll-snap-type:x proximity;scroll-padding:4px;
+  scrollbar-width:thin;overscroll-behavior-inline:contain;
+}
+.hour-card{
+  flex-basis:94px;padding:14px 9px 13px;border-radius:16px;
+  scroll-snap-align:start;box-shadow:0 4px 14px rgba(27,52,88,.035);
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.hour-card:hover{transform:translateY(-3px);border-color:var(--blue);box-shadow:var(--shadow)}
+.hour-card p{font-weight:600}
+.hour-card>span{font-size:26px}
+.hour-card strong{font-size:18px}
+.hour-card small{
+  display:inline-block;padding:4px 7px;border-radius:999px;
+  background:var(--sky);font-weight:700;
+}
+.forecast-card{box-shadow:0 4px 14px rgba(27,52,88,.025)}
+.info-card{box-shadow:0 5px 17px rgba(27,52,88,.025)}
+.assistant-card{box-shadow:0 12px 32px rgba(27,52,88,.055)}
+.advice-item{transition:border-color .2s,transform .2s}
+.advice-item:hover{border-color:var(--blue);transform:translateX(2px)}
+button:active{transform:scale(.98)}
+@media(max-width:560px){
+  .search-form{gap:9px;padding:7px 7px 7px 12px}
+  .search-form button{min-height:41px;padding:10px 15px}
+  .panel{box-shadow:0 16px 34px rgba(35,104,190,.17)}
+  .weather-details{gap:8px}
+  .detail{padding:10px 9px}
+  .detail strong{font-size:13px}
+  .hour-card{flex-basis:88px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .current-weather,.assistant-card{animation:weather-rise .45s ease both}
+  @keyframes weather-rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+}
+
