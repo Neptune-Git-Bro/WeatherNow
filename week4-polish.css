@@ -32,3 +32,66 @@ body { background:radial-gradient(ellipse at 12% 0%,rgba(70,139,232,.10),transpa
  .dashboard,.section-block,.current-icon { animation:none!important; }
  .hour-card,.forecast-card,.info-card,.search-form { transition:none!important; }
 }
+
+
+/* Motion refresh: lively details without changing the layout */
+.topbar { animation:wn-drop-in .55s var(--motion-ease) both; }
+.brand-icon { animation:wn-sun-turn 14s linear infinite; }
+.live-label i { animation:wn-live-pulse 1.9s ease-in-out infinite; }
+.intro .eyebrow { animation:wn-fade-up .55s .08s var(--motion-ease) both; }
+.intro h1 { animation:wn-fade-up .65s .14s var(--motion-ease) both; }
+.intro-copy { animation:wn-fade-up .65s .22s var(--motion-ease) both; }
+.search-form { animation:wn-fade-up .65s .28s var(--motion-ease) both; }
+.saved-section { animation:wn-fade-up .65s .34s var(--motion-ease) both; }
+.current-weather { animation:wn-hero-enter .8s .12s var(--motion-ease) both; }
+.current-weather:after { transform-origin:center; animation:wn-orbit 18s linear infinite; }
+.detail { transition:transform .25s var(--motion-ease),background .25s ease; }
+.detail:hover { transform:translateY(-3px); background:rgba(255,255,255,.2); }
+.hour-card { animation:wn-card-enter .55s var(--motion-ease) both; }
+.hour-card:nth-child(2) { animation-delay:.035s; }
+.hour-card:nth-child(3) { animation-delay:.07s; }
+.hour-card:nth-child(4) { animation-delay:.105s; }
+.hour-card:nth-child(5) { animation-delay:.14s; }
+.hour-card:nth-child(6) { animation-delay:.175s; }
+.hour-card:nth-child(7) { animation-delay:.21s; }
+.forecast-card { animation:wn-card-enter .55s var(--motion-ease) both; }
+.forecast-card:nth-child(2) { animation-delay:.05s; }
+.forecast-card:nth-child(3) { animation-delay:.10s; }
+.forecast-card:nth-child(4) { animation-delay:.15s; }
+.forecast-card:nth-child(5) { animation-delay:.20s; }
+.forecast-card:nth-child(6) { animation-delay:.25s; }
+.forecast-card:nth-child(7) { animation-delay:.30s; }
+.info-card { animation:wn-card-enter .55s var(--motion-ease) both; }
+.info-card:nth-child(2) { animation-delay:.07s; }
+.info-card:nth-child(3) { animation-delay:.14s; }
+.info-card:nth-child(4) { animation-delay:.21s; }
+.assistant-card { animation:wn-fade-up .7s .12s var(--motion-ease) both; }
+.advice-item { animation:wn-advice-in .45s var(--motion-ease) both; }
+.advice-item:nth-child(2) { animation-delay:.07s; }
+.advice-item:nth-child(3) { animation-delay:.14s; }
+.advice-item:nth-child(4) { animation-delay:.21s; }
+.saved-chip,.recent-chip,.icon-button,.unit-toggle,.save-button,.search-form button {
+  transition:transform .22s var(--motion-ease),box-shadow .22s ease,background .22s ease,border-color .22s ease;
+}
+.saved-chip:hover,.recent-chip:hover,.icon-button:hover,.unit-toggle:hover,.save-button:hover {
+  transform:translateY(-2px);
+}
+.icon-button:active,.unit-toggle:active,.save-button:active,.search-form button:active {
+  transform:scale(.96);
+}
+@keyframes wn-drop-in { from {opacity:0;transform:translateY(-10px)} to {opacity:1;transform:translateY(0)} }
+@keyframes wn-fade-up { from {opacity:0;transform:translateY(14px)} to {opacity:1;transform:translateY(0)} }
+@keyframes wn-hero-enter { from {opacity:0;transform:translateY(20px) scale(.985)} to {opacity:1;transform:translateY(0) scale(1)} }
+@keyframes wn-card-enter { from {opacity:0;transform:translateY(13px)} to {opacity:1;transform:translateY(0)} }
+@keyframes wn-advice-in { from {opacity:0;transform:translateX(-9px)} to {opacity:1;transform:translateX(0)} }
+@keyframes wn-sun-turn { to {transform:rotate(360deg)} }
+@keyframes wn-live-pulse { 0%,100% {box-shadow:0 0 0 3px rgba(38,194,129,.10)} 50% {box-shadow:0 0 0 7px rgba(38,194,129,.04)} }
+@keyframes wn-orbit { from {transform:rotate(0deg) scale(1)} to {transform:rotate(360deg) scale(1.04)} }
+@media(prefers-reduced-motion:reduce) {
+  .topbar,.brand-icon,.live-label i,.intro .eyebrow,.intro h1,.intro-copy,.search-form,
+  .saved-section,.current-weather,.current-weather:after,.hour-card,.forecast-card,
+  .info-card,.assistant-card,.advice-item { animation:none!important; }
+  .detail,.saved-chip,.recent-chip,.icon-button,.unit-toggle,.save-button,.search-form button {
+    transition:none!important;
+  }
+}
