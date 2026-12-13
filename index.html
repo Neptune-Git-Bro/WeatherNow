@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="WeatherNow is a clean city weather dashboard showing current conditions and a seven-day forecast.">
-  <title>WeatherNow | City Weather Dashboard</title>
+  <meta name="description" content="WeatherNow is a live city weather dashboard showing current conditions and a seven-day forecast.">
+  <title>WeatherNow | Live City Weather</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -30,36 +30,36 @@
     <form class="search-form" role="search">
       <label class="visually-hidden" for="city-search">Search for a city</label>
       <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="city-search" name="city" type="search" placeholder="Search a city..." autocomplete="off">
-      <button type="submit">Search <span aria-hidden="true">→</span></button>
+      <input id="city-search" name="city" type="search" placeholder="Search a city..." autocomplete="off" required>
+      <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
     </form>
 
     <section class="current-weather panel" aria-labelledby="current-title">
       <div class="current-main">
         <div>
           <p class="eyebrow light-eyebrow">CURRENT WEATHER</p>
-          <h2 id="current-title">Lagos, Nigeria</h2>
-          <p class="date-line" id="current-date">Today</p>
-          <p class="condition" id="current-condition">Mostly sunny</p>
+          <h2 id="current-title">Loading weather...</h2>
+          <p class="date-line" id="current-date">Please wait</p>
+          <p class="condition" id="current-condition">Getting the latest conditions</p>
         </div>
         <div class="weather-art" id="current-icon" aria-hidden="true">🌤️</div>
       </div>
       <div class="temperature-block">
-        <p class="temperature" id="current-temperature">29<span>°C</span></p>
-        <p class="feels-like" id="feels-like">Feels like 32°C</p>
+        <p class="temperature" id="current-temperature">--<span>°C</span></p>
+        <p class="feels-like" id="feels-like">Feels like --°C</p>
       </div>
       <div class="weather-details">
         <article class="detail">
           <span class="detail-icon" aria-hidden="true">💨</span>
-          <div><p class="detail-label">Wind speed</p><p class="detail-value" id="wind-speed">14 km/h</p></div>
+          <div><p class="detail-label">Wind speed</p><p class="detail-value" id="wind-speed">-- km/h</p></div>
         </article>
         <article class="detail">
           <span class="detail-icon" aria-hidden="true">💧</span>
-          <div><p class="detail-label">Humidity</p><p class="detail-value" id="humidity">72%</p></div>
+          <div><p class="detail-label">Humidity</p><p class="detail-value" id="humidity">--%</p></div>
         </article>
         <article class="detail">
           <span class="detail-icon" aria-hidden="true">☀️</span>
-          <div><p class="detail-label">UV index</p><p class="detail-value" id="uv-index">Moderate</p></div>
+          <div><p class="detail-label">UV index</p><p class="detail-value" id="uv-index">--</p></div>
         </article>
       </div>
     </section>
@@ -74,11 +74,11 @@
       </div>
       <div class="forecast-grid" id="forecast-grid" aria-live="polite"></div>
       <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
-   </section>
+    </section>
 
     <footer class="footer">
-      <p>WeatherNow <span>·</span> A simple view of the sky.</p>
-      <p>Week 2 · JavaScript rendering</p>
+      <p>WeatherNow <span>·</span> Live weather, wherever you are.</p>
+      <p>Week 3 · Open-Meteo API</p>
     </footer>
   </main>
 </body>
