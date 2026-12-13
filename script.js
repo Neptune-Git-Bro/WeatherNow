@@ -15,7 +15,7 @@ const el = {
   sunrise: $("sunrise"), sunset: $("sunset"), rain: $("rain-probability"), gusts: $("wind-gusts"),
   direction: $("wind-direction"), saved: $("saved-cities"), recentRow: $("recent-row"), recent: $("recent-cities"),
   save: $("save-city"), theme: $("theme-toggle"), unit: $("unit-toggle"), assistant: $("assistant-advice"),
-  assistantSummary: $("assistant-summary")
+  assistantSummary: $("assistant-summary"), suggestions: $("city-suggestions")
 };
 
 const savedCities = readStore(STORE.saved, []);
@@ -126,6 +126,77 @@ async function findCity(name) {
   const exact = data.results.find((item) => item.name.toLowerCase() === name.trim().toLowerCase());
   return exact || data.results[0];
 }
+let suggestionTimer;
+let suggestionResults = [];
+let activeSuggestion = -1;
+let suggestionRequest = 0;
+function closeSuggestions() {
+  if (!el.suggestions) return;
+  el.suggestions.hidden = true;
+  el.suggestions.innerHTML = "";
+  suggestionResults = [];
+  activeSuggestion = -1;
+}
+function selectSuggestion(index) {
+  const place = suggestionResults[index];
+  if (!place) return;
+  el.input.value = place.name;
+  closeSuggestions();
+  loadPlace(place);
+}
+async function showSuggestions(query) {
+  const requestId = ++suggestionRequest;
+  if (query.length < 2) { closeSuggestions(); return; }
+  el.suggestions.innerHTML = '<p class="suggestion-empty">Finding locations…</p>';
+  el.suggestions.hidden = false;
+  try {
+    const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+    url.search = new URLSearchParams({name:query,count:"6",language:"en",format:"json"});
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Search unavailable");
+    const data = await response.json();
+    if (requestId !== suggestionRequest) return;
+    suggestionResults = data.results || [];
+    activeSuggestion = -1;
+    el.suggestions.innerHTML = suggestionResults.length ? suggestionResults.map((place,index) =>
+      '<button type="button" class="suggestion-option" role="option" aria-selected="false" data-suggestion="' + index + '"><span class="suggestion-pin">⌖</span><span class="suggestion-copy"><strong>' + escapeHTML(place.name) + '</strong><small>' + escapeHTML([place.admin1,place.country].filter(Boolean).join(", ")) + '</small></span><span class="suggestion-arrow">↗</span></button>'
+    ).join("") : '<p class="suggestion-empty">No matching locations found. Try another spelling.</p>';
+    el.suggestions.hidden = false;
+  } catch {
+    if (requestId === suggestionRequest) {
+      el.suggestions.innerHTML = '<p class="suggestion-empty">Suggestions unavailable right now. You can still press Search.</p>';
+      el.suggestions.hidden = false;
+    }
+  }
+}
+el.input.addEventListener("input", () => {
+  clearTimeout(suggestionTimer);
+  suggestionTimer = setTimeout(() => showSuggestions(el.input.value.trim()), 250);
+});
+el.input.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") { closeSuggestions(); return; }
+  if (!suggestionResults.length) return;
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    activeSuggestion = (activeSuggestion + (event.key === "ArrowDown" ? 1 : -1) + suggestionResults.length) % suggestionResults.length;
+    el.suggestions.querySelectorAll(".suggestion-option").forEach((button,index) => {
+      button.setAttribute("aria-selected", String(index === activeSuggestion));
+      if (index === activeSuggestion) button.scrollIntoView({block:"nearest"});
+    });
+  } else if (event.key === "Enter" && activeSuggestion >= 0) {
+    event.preventDefault();
+    selectSuggestion(activeSuggestion);
+  }
+});
+el.suggestions?.addEventListener("mousedown", event => event.preventDefault());
+el.suggestions?.addEventListener("click", event => {
+  const button = event.target.closest("[data-suggestion]");
+  if (button) selectSuggestion(Number(button.dataset.suggestion));
+});
+document.addEventListener("click", event => {
+  if (!event.target.closest(".search-form") && !event.target.closest(".suggestions")) closeSuggestions();
+});
+
 async function fetchWeather(place) {
   const url = new URL("https://api.open-meteo.com/v1/forecast");
   url.search = new URLSearchParams({
@@ -263,6 +334,7 @@ el.form.addEventListener("submit", async (event) => {
   const name = el.input.value.trim();
   if (!name) { setMessage("Enter a city name first.", "error"); el.input.focus(); return; }
   try {
+    closeSuggestions();
     isLoading = true;
     el.button.disabled = true;
     el.button.textContent = "Searching...";
