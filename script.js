@@ -326,6 +326,7 @@ initTheme();
 el.unit.textContent = unit === "C" ? "°C / °F" : "°F / °C";
 renderSaved();
 renderRecent();
+resolveSavedTimezones();
 try {
   const cached = JSON.parse(localStorage.getItem(STORE.last) || "null");
   if (cached?.location && cached?.data) {
