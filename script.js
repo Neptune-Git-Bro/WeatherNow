@@ -34,10 +34,50 @@ function escapeHTML(value) {
 function celsius(value) { return unit === "C" ? Math.round(value) : Math.round(value * 9 / 5 + 32); }
 function temp(value) { return value == null ? "--°" : celsius(value) + "°"; }
 function speed(value) { return value == null ? "--" : Math.round(value) + " km/h"; }
-function timeLabel(value) {
+function timeLabel(value, timeZone) {
   if (!value) return "--:--";
   const date = new Date(value);
-  return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  return new Intl.DateTimeFormat([], { hour: "numeric", minute: "2-digit", ...(timeZone ? { timeZone } : {}) }).format(date);
+}
+function clockLabel(timeZone) {
+  if (!timeZone) return "Local time unavailable";
+  try {
+    return new Intl.DateTimeFormat([], { hour: "numeric", minute: "2-digit", hour12: true, timeZone }).format(new Date());
+  } catch {
+    return "Local time unavailable";
+  }
+}
+function updateLocalClocks() {
+  document.querySelectorAll("[data-local-clock]").forEach((node) => {
+    node.textContent = clockLabel(node.dataset.timezone);
+  });
+  if (weatherData?.data?.timezone && currentPlace) {
+    const zone = weatherData.data.timezone;
+    const date = new Intl.DateTimeFormat([], { weekday: "long", month: "long", day: "numeric", timeZone: zone }).format(new Date());
+    el.date.textContent = date + " · " + clockLabel(zone) + " local time";
+  }
+}
+async function fetchTimezone(place) {
+  const url = new URL("https://api.open-meteo.com/v1/forecast");
+  url.search = new URLSearchParams({
+    latitude: place.latitude, longitude: place.longitude,
+    current: "temperature_2m", timezone: "auto", forecast_days: "1"
+  });
+  const response = await fetch(url);
+  if (!response.ok) throw new Error("Timezone lookup failed");
+  const data = await response.json();
+  if (!data.timezone) throw new Error("Timezone unavailable");
+  return data.timezone;
+}
+async function resolveSavedTimezones() {
+  const missing = savedCities.filter((place) => !place.timezone);
+  await Promise.all(missing.map(async (place) => {
+    try { place.timezone = await fetchTimezone(place); }
+    catch { /* Keep the saved city usable even if its clock cannot be resolved. */ }
+  }));
+  writeStore(STORE.saved, savedCities);
+  renderSaved();
+  updateLocalClocks();
 }
 function weatherInfo(code, isDay = true) {
   if (code === 0) return { label: isDay ? "Clear sky" : "Clear night", icon: isDay ? "☀️" : "🌙" };
@@ -116,7 +156,7 @@ async function loadPlace(place, message = "") {
   setMessage(message || "Loading live weather for " + cityLabel(place) + "...");
   try {
     const data = await fetchWeather(place);
-    currentPlace = { name: place.name, country: place.country || "", admin1: place.admin1 || "", latitude: place.latitude, longitude: place.longitude };
+    currentPlace = { name: place.name, country: place.country || "", admin1: place.admin1 || "", latitude: place.latitude, longitude: place.longitude, timezone: data.timezone || place.timezone || "" };
     weatherData = { location: currentPlace, data };
     try { localStorage.setItem(STORE.last, JSON.stringify(weatherData)); } catch { /* Continue without offline snapshot */ }
     rememberRecent(currentPlace);
@@ -133,7 +173,8 @@ async function loadPlace(place, message = "") {
 function renderCurrent(c, hourly = weatherData?.data?.hourly) {
   const info = weatherInfo(c.weather_code, c.is_day === 1);
   el.title.textContent = cityLabel(currentPlace);
-  el.date.textContent = new Date(c.time).toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+  const zone = weatherData?.data?.timezone || currentPlace.timezone;
+  el.date.textContent = new Intl.DateTimeFormat([], { weekday: "long", month: "long", day: "numeric", ...(zone ? { timeZone: zone } : {}) }).format(new Date()) + (zone ? " · " + clockLabel(zone) + " local time" : "");
   el.condition.textContent = info.label;
   el.icon.textContent = info.icon;
   el.temp.innerHTML = escapeHTML(temp(c.temperature_2m)) + '<span>' + unit + '</span>';
@@ -209,7 +250,7 @@ function renderSaved() {
     el.saved.innerHTML = '<p class="muted small">Save a city to keep it close.</p>';
     return;
   }
-  el.saved.innerHTML = savedCities.map((place) => '<div class="saved-chip"><button type="button" class="city-chip" data-city="' + escapeHTML(cityKey(place)) + '">' + escapeHTML(place.name) + '<small>' + escapeHTML(place.country) + '</small></button><button type="button" class="remove-city" data-remove="' + escapeHTML(cityKey(place)) + '" aria-label="Remove ' + escapeHTML(place.name) + '">×</button></div>').join("");
+  el.saved.innerHTML = savedCities.map((place) => '<div class="saved-chip"><button type="button" class="city-chip" data-city="' + escapeHTML(cityKey(place)) + '">' + escapeHTML(place.name) + '<small>' + escapeHTML(place.country) + '</small><small class="saved-local-time" data-local-clock data-timezone="' + escapeHTML(place.timezone || "") + '">' + (place.timezone ? escapeHTML(clockLabel(place.timezone)) : "Local time loading…") + '</small></button><button type="button" class="remove-city" data-remove="' + escapeHTML(cityKey(place)) + '" aria-label="Remove ' + escapeHTML(place.name) + '">×</button></div>').join("");
 }
 function renderRecent() {
   el.recentRow.hidden = !recentCities.length;
@@ -253,7 +294,7 @@ el.save.addEventListener("click", () => {
   const key = cityKey(currentPlace);
   const index = savedCities.findIndex((place) => cityKey(place) === key);
   if (index >= 0) savedCities.splice(index, 1);
-  else savedCities.unshift(currentPlace);
+  else savedCities.unshift({ ...currentPlace, timezone: weatherData?.data?.timezone || currentPlace.timezone || "" });
   writeStore(STORE.saved, savedCities);
   renderSaved();
   renderCurrent(weatherData.data.current, weatherData.data.hourly);
@@ -295,6 +336,7 @@ try {
   }
 } catch { /* Ignore invalid cache */ }
 loadPlace(currentPlace || { name: "Lagos", country: "Nigeria", latitude: 6.5244, longitude: 3.3792 });
+setInterval(updateLocalClocks, 60 * 1000);
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
