@@ -17,6 +17,19 @@
 </head>
 <body>
   <main class="dashboard">
+    <aside class="app-sidebar" aria-label="WeatherNow navigation">
+      <a class="brand sidebar-brand" href="#" aria-label="WeatherNow home"><span class="brand-icon">☀</span><span>Weather<span class="brand-accent">Now</span></span></a>
+      <p class="sidebar-caption">WORKSPACE</p>
+      <nav class="side-nav">
+        <button class="nav-button is-active" type="button" data-scroll="#current-weather"><span>⌂</span>Home</button>
+        <button class="nav-button" type="button" data-scroll="#hourly-title"><span>▥</span>Forecast</button>
+        <button class="nav-button" type="button" data-scroll="#saved-title"><span>⌖</span>My Cities</button>
+        <button class="nav-button" type="button" data-scroll="#assistant-title"><span>✦</span>Assistant</button>
+        <button class="nav-button" type="button" data-scroll="#theme-toggle"><span>⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-live"><span class="live-label"><i></i> LIVE WEATHER</span></div>
+    </aside>
+    <div class="app-main-content">
     <header class="topbar">
       <a class="brand" href="#" aria-label="WeatherNow home"><span class="brand-icon">☀</span><span>Weather<span class="brand-accent">Now</span></span></a>
       <div class="top-actions">
@@ -37,6 +50,7 @@
       <input id="city-search" name="city" type="search" placeholder="Search city or town..." autocomplete="off" required>
       <button id="search-button" type="submit">Search</button>
     </form>
+    <div class="suggestions" id="city-suggestions" role="listbox" aria-label="Location suggestions" hidden></div>
     <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
 
     <section class="saved-section" aria-labelledby="saved-title">
@@ -45,7 +59,7 @@
       <div class="recent-row" id="recent-row" hidden><span>Recent:</span><div id="recent-cities"></div></div>
     </section>
 
-    <section class="current-weather panel" aria-labelledby="current-title">
+    <section class="current-weather panel" id="current-weather" aria-labelledby="current-title">
       <div class="current-top">
         <div>
           <p class="eyebrow light-eyebrow">CURRENT WEATHER</p>
@@ -93,6 +107,7 @@
     </section>
 
     <footer class="footer"><p><strong>WeatherNow</strong> · Know the weather. Own your day.</p><p>Live data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p></footer>
+    </div>
   </main>
 </body>
 </html>
