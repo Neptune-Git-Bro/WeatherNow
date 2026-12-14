@@ -366,12 +366,15 @@ el.theme.addEventListener("click", () => {
 el.save.addEventListener("click", () => {
   if (!currentPlace) return;
   const key = cityKey(currentPlace);
-  const index = savedCities.findIndex((place) => cityKey(place) === key);
-  if (index >= 0) savedCities.splice(index, 1);
-  else savedCities.unshift({ ...currentPlace, timezone: weatherData?.data?.timezone || currentPlace.timezone || "" });
+  if (isSaved(currentPlace)) {
+    setMessage(cityLabel(currentPlace) + " is already in your saved places. Use the × button on its city chip to remove it.", "success");
+    return;
+  }
+  savedCities.unshift({ ...currentPlace, timezone: weatherData?.data?.timezone || currentPlace.timezone || "" });
   writeStore(STORE.saved, savedCities);
   renderSaved();
   renderCurrent(weatherData.data.current, weatherData.data.hourly);
+  setMessage(cityLabel(currentPlace) + " added to your saved places.", "success");
 });
 el.saved.addEventListener("click", (event) => {
   const remove = event.target.closest("[data-remove]");
