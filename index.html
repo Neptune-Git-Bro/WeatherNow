@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css?v=2026-week4-2">
-  <script src="./script.js?v=2026-week4-2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2026-week4-3">
+  <script src="./script.js?v=2026-week4-3" defer></script>
 </head>
 <body data-page="home">
   <div class="app-shell">
@@ -56,18 +56,20 @@
         <p class="search-message" id="search-message" role="status" aria-live="polite"></p>
       </section>
 
-      <section class="saved-section places-strip" aria-labelledby="saved-title">
-        <div class="strip-heading"><h2 id="saved-title">Your places</h2><span>Keep the places you care about close</span></div>
-        <div class="saved-list" id="saved-cities"><p class="muted small">Save a city to build your places list.</p></div>
-        <div class="recent-row" id="recent-row" hidden><span>RECENT</span><div id="recent-cities"></div></div>
+      <section class="saved-section" aria-label="Saved places" hidden>
+        <div class="saved-list" id="saved-cities"></div>
+      </section>
+      <section class="recent-searches" aria-label="Recent searches">
+        <div class="recent-row" id="recent-row" hidden><span>RECENT SEARCHES</span><div id="recent-cities"></div></div>
       </section>
 
       <section class="current-weather weather-stage" id="current-weather" aria-labelledby="current-title">
         <div class="stage-grain"></div>
         <div class="stage-copy">
           <div class="stage-kicker"><span class="live-pulse"></span> RIGHT NOW <span class="kicker-divider">/</span> LIVE CONDITIONS</div>
-          <div class="city-title-row"><h2 id="current-title">Finding your weather…</h2><button class="save-button" id="save-city" type="button" aria-pressed="false">＋ <span>Save city</span></button></div>
+          <div class="city-title-row"><h2 id="current-title">Finding your weather…</h2></div>
           <p class="date-line" id="current-date">Preparing your local forecast</p>
+          <div class="save-action-row"><button class="save-button" id="save-city" type="button" aria-pressed="false">＋ <span>Save city</span></button></div>
           <div class="condition-line"><span class="condition-dot"></span><span id="current-condition">Please wait</span></div>
           <div class="temp-line"><div class="temperature" id="current-temperature">--°<span>C</span></div><div class="temp-extra"><span>FEELS LIKE</span><b id="feels-like">--°</b><button class="unit-toggle" id="unit-toggle" type="button">°C / °F</button></div></div>
         </div>
