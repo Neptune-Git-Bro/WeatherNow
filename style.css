@@ -225,3 +225,35 @@ button:disabled{cursor:not-allowed;opacity:.55;transform:none!important;box-shad
   .city-title-row{gap:5px}
   .city-title-row .save-button{padding:7px 8px;font-size:9px}
 }
+
+
+/* Focused mobile polish: preserve the visual identity while improving balance */
+@media(max-width:760px){
+  .welcome-row{padding-top:21px;padding-bottom:14px}
+  .welcome-mark{opacity:.68;transform:scale(.94);transform-origin:center right}
+  .places-strip{padding-top:7px;padding-bottom:11px}
+  .strip-heading{gap:10px}
+  .saved-list{gap:7px}
+  .saved-chip{border-color:color-mix(in srgb,var(--accent) 28%,var(--line));background:var(--surface)}
+  .city-chip{padding:8px 11px;font-size:11px}
+  .city-chip small{font-size:9px}
+  .recent-row{margin-top:8px}
+  .weather-stage{padding-top:19px;padding-bottom:14px}
+  .stage-copy h2{line-height:1.18}
+  .stage-metrics{row-gap:14px}
+  .detail p{font-size:10px}
+  .detail strong{font-size:13px}
+  .tool-link{min-height:64px;padding:10px 13px;gap:11px}
+  .tool-link>span{flex-basis:36px;width:36px;height:36px;font-size:18px}
+  .tool-link b{font-size:13px}
+  .tool-link small{font-size:10px;line-height:1.35}
+}
+@media(max-width:390px){
+  .welcome-row h1{font-size:clamp(34px,9vw,38px)}
+  .welcome-mark{width:55px;opacity:.58}
+  .city-title-row{align-items:center}
+  .city-title-row .save-button{min-height:36px;padding:7px 9px;font-size:9px}
+  .weather-stage{padding-left:14px;padding-right:14px}
+  .tool-link{min-height:62px;padding:9px 11px}
+  .tool-link small{max-width:43%;font-size:9px}
+}
