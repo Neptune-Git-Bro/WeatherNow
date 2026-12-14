@@ -1,22 +1,31 @@
 # WeatherNow — Read the sky
 
-WeatherNow is a responsive weather app built with HTML, CSS and vanilla JavaScript. This rebuild introduces a new visual direction while retaining the existing weather tools and Open-Meteo data integration.
+WeatherNow is a responsive weather app built with HTML, CSS and vanilla JavaScript.
+
+**Live app:** https://weathernow-djj.pages.dev
 
 ## Features
 
-- Live city search with location suggestions.
-- Automatic local weather on first load (Lagos as the default fallback).
-- Current conditions, feels-like temperature and weather details.
+- Search for cities worldwide with live location suggestions.
+- Current weather conditions and feels-like temperature.
 - 24-hour hourly forecast and seven-day outlook.
-- Sunrise, sunset, rain probability, wind direction and gusts.
-- Celsius/Fahrenheit toggle.
-- Saved places and recent searches stored in the browser.
+- Humidity, wind, UV index, visibility, sunrise, sunset and rain probability.
+- Switch between Celsius and Fahrenheit; the selected unit is remembered.
+- Save multiple cities with their names and coordinates in browser localStorage.
+- Open a saved city directly from its city chip and remove it with its own remove button.
+- Prevent duplicate saved cities.
+- Remember the last searched city and show its cached forecast while refreshing live data.
 - Light and dark themes.
-- Built-in rule-based weather guide using forecast data.
+- Keyboard-accessible city suggestions and visible keyboard focus styles.
+- Built-in rule-based weather guide based on forecast data.
 - Local-time display for saved cities.
 - PWA manifest and offline shell caching.
 
-## Data
+## Screenshot
+
+A current screenshot will be added after the final 375px mobile check.
+
+## Weather data
 
 WeatherNow uses the free Open-Meteo Geocoding and Forecast APIs. No API key is required for the public service.
 
