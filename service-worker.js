@@ -1,4 +1,4 @@
-const CACHE_NAME = "weathernow-rebuild-v1";
+const CACHE_NAME = "weathernow-week4-v2";
 const APP_FILES = ["./","./index.html","./style.css","./script.js","./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
