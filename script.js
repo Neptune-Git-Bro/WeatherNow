@@ -101,7 +101,7 @@ function setMessage(message, type = "") {
 }
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  el.theme.textContent = theme === "dark" ? "☀" : "☾";
+  el.theme.textContent = theme === "dark" ? "☀️" : "🌙";
   el.theme.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#101827" : "#f4f7fc");
 }
