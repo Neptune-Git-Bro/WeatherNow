@@ -209,3 +209,19 @@ button:disabled{cursor:not-allowed;opacity:.55;transform:none!important;box-shad
 @media(prefers-reduced-motion:reduce){
  button,a,.tool-link,.nav-button{transition:none!important}
 }
+
+
+/* Week 4: place the save action beside the active city title */
+.city-title-row{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:100%}
+.city-title-row h2{min-width:0;overflow-wrap:anywhere}
+.city-title-row .save-button{flex:0 0 auto;margin:0;white-space:nowrap}
+.city-title-row .save-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:760px){
+  .city-title-row{align-items:flex-start;gap:7px}
+  .city-title-row h2{font-size:clamp(15px,4.5vw,20px)}
+  .city-title-row .save-button{padding:8px 10px;font-size:10px}
+}
+@media(max-width:390px){
+  .city-title-row{gap:5px}
+  .city-title-row .save-button{padding:7px 8px;font-size:9px}
+}
