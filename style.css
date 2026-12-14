@@ -310,3 +310,18 @@ body[data-page="home"] .saved-section{display:none!important}
  .stage-metrics{gap:15px 8px}
  .detail strong{font-size:12px}
 }
+
+
+/* Keep weather information and illustration in separate mobile columns */
+@media(max-width:760px){
+  .stage-copy{width:70%}
+  .city-title-row h2{max-width:100%;font-size:clamp(17px,4.8vw,21px)}
+  .temp-line{gap:9px;flex-wrap:wrap}
+  .temperature{font-size:clamp(59px,16vw,70px)}
+  .temp-extra b{font-size:14px}
+}
+@media(max-width:390px){
+  .stage-copy{width:72%}
+  .temperature{font-size:60px}
+  .temp-extra b{font-size:13px}
+}
