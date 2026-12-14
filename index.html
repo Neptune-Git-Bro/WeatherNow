@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css?v=2026-rebuild-2">
-  <script src="./script.js?v=2026-rebuild-1" defer></script>
+  <script src="./script.js?v=2026-week4-1" defer></script>
 </head>
 <body data-page="home">
   <div class="app-shell">
@@ -66,11 +66,10 @@
         <div class="stage-grain"></div>
         <div class="stage-copy">
           <div class="stage-kicker"><span class="live-pulse"></span> RIGHT NOW <span class="kicker-divider">/</span> LIVE CONDITIONS</div>
-          <h2 id="current-title">Finding your weather…</h2>
+          <div class="city-title-row"><h2 id="current-title">Finding your weather…</h2><button class="save-button" id="save-city" type="button" aria-pressed="false">＋ <span>Save city</span></button></div>
           <p class="date-line" id="current-date">Preparing your local forecast</p>
           <div class="condition-line"><span class="condition-dot"></span><span id="current-condition">Please wait</span></div>
           <div class="temp-line"><div class="temperature" id="current-temperature">--°<span>C</span></div><div class="temp-extra"><span>FEELS LIKE</span><b id="feels-like">--°</b><button class="unit-toggle" id="unit-toggle" type="button">°C / °F</button></div></div>
-          <button class="save-button" id="save-city" type="button" aria-pressed="false">＋ <span>Save this place</span></button>
         </div>
         <div class="sky-art" aria-hidden="true"><div class="sky-orbit orbit-one"></div><div class="sky-orbit orbit-two"></div><div class="sky-sun"></div><div class="sky-cloud cloud-one"></div><div class="sky-cloud cloud-two"></div><div class="sky-stars">✦　·　✧</div><div class="current-icon" id="current-icon">🌤️</div><span class="sky-caption">THE SKY, RIGHT NOW</span></div>
         <div class="weather-details stage-metrics">
