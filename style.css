@@ -325,3 +325,11 @@ body[data-page="home"] .saved-section{display:none!important}
   .temperature{font-size:60px}
   .temp-extra b{font-size:13px}
 }
+
+
+/* Slightly stronger mobile wordmark */
+@media(max-width:760px){
+  .mobile-brand{gap:9px}
+  .mobile-brand b{font-size:18px;letter-spacing:-.45px}
+  .mobile-brand .brand-symbol{width:36px;height:36px;border-radius:12px;font-size:19px}
+}
