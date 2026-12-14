@@ -23,7 +23,7 @@ WeatherNow is a responsive weather app built with HTML, CSS and vanilla JavaScri
 
 ## Screenshot
 
-A current screenshot will be added after the final 375px mobile check.
+![WeatherNow mobile screenshot](./Screenshot_20261214_080502_Samsung%20Browser.jpg)
 
 ## Weather data
 
